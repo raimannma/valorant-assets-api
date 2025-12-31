@@ -27,7 +27,7 @@ async fn main() {
         .await
         .expect("Failed to get season");
     assert_eq!(season, seasons[0]);
-    println!("Season: {:#?}", season);
+    println!("Season: {season:#?}",);
 
     let competitive_seasons = get_competitive_seasons(&client, language)
         .await
@@ -47,5 +47,5 @@ async fn main() {
         .await
         .expect("Failed to get competitive season");
     assert_eq!(competitive_season, competitive_seasons[0]);
-    println!("Competitive Season: {:#?}", competitive_season);
+    println!("Competitive Season: {competitive_season:#?}",);
 }

@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get currency");
     assert_eq!(currency, currencies[0]);
-    println!("Currency: {:#?}", currency);
+    println!("Currency: {currency:#?}",);
 }

@@ -24,7 +24,7 @@ async fn main() {
         .await
         .expect("Failed to get Spray");
     assert_eq!(spray, sprays[0]);
-    println!("Spray: {:#?}", spray);
+    println!("Spray: {spray:#?}",);
 
     let spray_levels = get_spray_levels(&client, language)
         .await
@@ -44,5 +44,5 @@ async fn main() {
         .await
         .expect("Failed to get Spray Level");
     assert_eq!(spray_level, spray_levels[0]);
-    println!("Spray Level: {:#?}", spray_level);
+    println!("Spray Level: {spray_level:#?}",);
 }

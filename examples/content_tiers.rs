@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get competitve tier");
     assert_eq!(content_tier, content_tiers[0]);
-    println!("Content Tier: {:#?}", content_tier);
+    println!("Content Tier: {content_tier:#?}",);
 }

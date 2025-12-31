@@ -26,7 +26,7 @@ async fn main() {
         .await
         .expect("Failed to get gamemode");
     assert_eq!(gamemode, gamemodes[0]);
-    println!("Gamemode: {:#?}", gamemode);
+    println!("Gamemode: {gamemode:#?}",);
 
     let gamemode_equippables = get_gamemode_equippables(&client, language)
         .await
@@ -46,5 +46,5 @@ async fn main() {
         .await
         .expect("Failed to get gamemode equippable");
     assert_eq!(gamemode_equippable, gamemode_equippables[0]);
-    println!("Gamemode Equippable: {:#?}", gamemode_equippable);
+    println!("Gamemode Equippable: {gamemode_equippable:#?}",);
 }

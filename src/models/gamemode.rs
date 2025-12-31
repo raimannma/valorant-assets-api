@@ -1,6 +1,7 @@
-use crate::models::weapon::WeaponCategory;
 use serde::Deserialize;
 use uuid::Uuid;
+
+use crate::models::weapon::WeaponCategory;
 
 #[derive(Deserialize, Debug, Clone, PartialEq, Hash, Eq)]
 #[serde(rename_all = "camelCase")]

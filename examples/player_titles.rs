@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get player title");
     assert_eq!(player_title, player_titles[0]);
-    println!("Player Title: {:#?}", player_title);
+    println!("Player Title: {player_title:#?}",);
 }

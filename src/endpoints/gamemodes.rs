@@ -1,8 +1,9 @@
+use url::Url;
+use uuid::Uuid;
+
 use crate::models::api_result::APIResult;
 use crate::models::gamemode::{Gamemode, GamemodeEquippable};
 use crate::models::language::Language;
-use url::Url;
-use uuid::Uuid;
 
 /// This function is used to get a list of game modes from the Valorant API.
 ///
@@ -25,7 +26,7 @@ pub async fn get_gamemodes(
     let mut url = Url::parse("https://valorant-api.com/v1/gamemodes").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -56,14 +57,11 @@ pub async fn get_gamemode(
     gamemode: Uuid,
     language: Option<Language>,
 ) -> reqwest::Result<Gamemode> {
-    let mut url = Url::parse(&format!(
-        "https://valorant-api.com/v1/gamemodes/{}",
-        gamemode
-    ))
-    .unwrap();
+    let mut url =
+        Url::parse(&format!("https://valorant-api.com/v1/gamemodes/{gamemode}",)).unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -95,7 +93,7 @@ pub async fn get_gamemode_equippables(
     let mut url = Url::parse("https://valorant-api.com/v1/gamemodes/equippables").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -127,13 +125,12 @@ pub async fn get_gamemode_equippable(
     language: Option<Language>,
 ) -> reqwest::Result<GamemodeEquippable> {
     let mut url = Url::parse(&format!(
-        "https://valorant-api.com/v1/gamemodes/equippables/{}",
-        equippable
+        "https://valorant-api.com/v1/gamemodes/equippables/{equippable}",
     ))
     .unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)

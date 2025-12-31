@@ -1,8 +1,9 @@
+use url::Url;
+use uuid::Uuid;
+
 use crate::models::api_result::APIResult;
 use crate::models::language::Language;
 use crate::models::weapon::{Weapon, WeaponSkin, WeaponSkinChroma, WeaponSkinLevels};
-use url::Url;
-use uuid::Uuid;
 
 /// This function is used to get a list of weapons from the Valorant API.
 ///
@@ -25,7 +26,7 @@ pub async fn get_weapons(
     let mut url = Url::parse("https://valorant-api.com/v1/weapons").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -56,10 +57,10 @@ pub async fn get_weapon(
     weapon: Uuid,
     language: Option<Language>,
 ) -> reqwest::Result<Weapon> {
-    let mut url = Url::parse(&format!("https://valorant-api.com/v1/weapons/{}", weapon)).unwrap();
+    let mut url = Url::parse(&format!("https://valorant-api.com/v1/weapons/{weapon}",)).unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -91,7 +92,7 @@ pub async fn get_weapon_skins(
     let mut url = Url::parse("https://valorant-api.com/v1/weapons/skins").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -122,14 +123,11 @@ pub async fn get_weapon_skin(
     skin: Uuid,
     language: Option<Language>,
 ) -> reqwest::Result<WeaponSkin> {
-    let mut url = Url::parse(&format!(
-        "https://valorant-api.com/v1/weapons/skins/{}",
-        skin
-    ))
-    .unwrap();
+    let mut url =
+        Url::parse(&format!("https://valorant-api.com/v1/weapons/skins/{skin}",)).unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -161,7 +159,7 @@ pub async fn get_weapon_skinchromas(
     let mut url = Url::parse("https://valorant-api.com/v1/weapons/skinchromas").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -193,13 +191,12 @@ pub async fn get_weapon_skinchroma(
     language: Option<Language>,
 ) -> reqwest::Result<WeaponSkinChroma> {
     let mut url = Url::parse(&format!(
-        "https://valorant-api.com/v1/weapons/skinchromas/{}",
-        skinchroma
+        "https://valorant-api.com/v1/weapons/skinchromas/{skinchroma}",
     ))
     .unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -231,7 +228,7 @@ pub async fn get_weapon_skinlevels(
     let mut url = Url::parse("https://valorant-api.com/v1/weapons/skinlevels").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -263,13 +260,12 @@ pub async fn get_weapon_skinlevel(
     language: Option<Language>,
 ) -> reqwest::Result<WeaponSkinLevels> {
     let mut url = Url::parse(&format!(
-        "https://valorant-api.com/v1/weapons/skinlevels/{}",
-        skinlevel
+        "https://valorant-api.com/v1/weapons/skinlevels/{skinlevel}",
     ))
     .unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)

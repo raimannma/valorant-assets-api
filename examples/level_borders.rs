@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get level border");
     assert_eq!(level_border, level_borders[0]);
-    println!("Level Border: {:#?}", level_border);
+    println!("Level Border: {level_border:#?}",);
 }

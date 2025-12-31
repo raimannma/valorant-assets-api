@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get Gear");
     assert_eq!(gear, gears[0]);
-    println!("Gear: {:#?}", gear);
+    println!("Gear: {gear:#?}",);
 }

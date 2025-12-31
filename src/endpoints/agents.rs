@@ -1,8 +1,9 @@
+use url::Url;
+use uuid::Uuid;
+
 use crate::models::agent::Agent;
 use crate::models::api_result::APIResult;
 use crate::models::language::Language;
-use url::Url;
-use uuid::Uuid;
 
 /// This function is used to get a list of agents from the Valorant API.
 ///
@@ -27,11 +28,11 @@ pub async fn get_agents(
     let mut url = Url::parse("https://valorant-api.com/v1/agents").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     if let Some(is_playable_character) = is_playable_character {
         url.query_pairs_mut()
-            .append_pair("isPlayableCharacter", &format!("{}", is_playable_character));
+            .append_pair("isPlayableCharacter", &format!("{is_playable_character}"));
     }
     client
         .get(url)
@@ -62,10 +63,10 @@ pub async fn get_agent(
     agent: Uuid,
     language: Option<Language>,
 ) -> reqwest::Result<Agent> {
-    let mut url = Url::parse(&format!("https://valorant-api.com/v1/agents/{}", agent)).unwrap();
+    let mut url = Url::parse(&format!("https://valorant-api.com/v1/agents/{agent}")).unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)

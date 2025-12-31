@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get bundle");
     assert_eq!(bundle, bundles[0]);
-    println!("Bundle: {:#?}", bundle);
+    println!("Bundle: {bundle:#?}",);
 }

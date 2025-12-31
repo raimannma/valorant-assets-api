@@ -1,8 +1,9 @@
+use url::Url;
+use uuid::Uuid;
+
 use crate::models::api_result::APIResult;
 use crate::models::language::Language;
 use crate::models::player_title::PlayerTitle;
-use url::Url;
-use uuid::Uuid;
 
 /// This function is used to get a list of player titles from the Valorant API.
 ///
@@ -25,7 +26,7 @@ pub async fn get_player_titles(
     let mut url = Url::parse("https://valorant-api.com/v1/playertitles").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -57,13 +58,12 @@ pub async fn get_player_title(
     language: Option<Language>,
 ) -> reqwest::Result<PlayerTitle> {
     let mut url = Url::parse(&format!(
-        "https://valorant-api.com/v1/playertitles/{}",
-        level_border
+        "https://valorant-api.com/v1/playertitles/{level_border}",
     ))
     .unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)

@@ -30,10 +30,7 @@
 //!             .collect::<Vec<_>>()
 //!     );
 //!
-//!     println!(
-//!         "Single Agent: {:#?}",
-//!         agents.first()
-//!     );
+//!     println!("Single Agent: {:#?}", agents.first());
 //! }
 //! ```
 

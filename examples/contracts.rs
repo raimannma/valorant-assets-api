@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get contract");
     assert_eq!(contract, contracts[0]);
-    println!("Contract: {:#?}", contract);
+    println!("Contract: {contract:#?}",);
 }

@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get agent");
     assert_eq!(agent, agents[0]);
-    println!("Agent: {:#?}", agent);
+    println!("Agent: {agent:#?}");
 }

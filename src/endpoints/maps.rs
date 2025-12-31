@@ -1,8 +1,9 @@
+use url::Url;
+use uuid::Uuid;
+
 use crate::models::api_result::APIResult;
 use crate::models::language::Language;
 use crate::models::map::Map;
-use url::Url;
-use uuid::Uuid;
 
 /// This function is used to get a list of maps from the Valorant API.
 ///
@@ -25,7 +26,7 @@ pub async fn get_maps(
     let mut url = Url::parse("https://valorant-api.com/v1/maps").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -56,10 +57,10 @@ pub async fn get_map(
     map: Uuid,
     language: Option<Language>,
 ) -> reqwest::Result<Map> {
-    let mut url = Url::parse(&format!("https://valorant-api.com/v1/maps/{}", map)).unwrap();
+    let mut url = Url::parse(&format!("https://valorant-api.com/v1/maps/{map}",)).unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)

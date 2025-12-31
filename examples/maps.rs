@@ -23,5 +23,5 @@ async fn main() {
         .await
         .expect("Failed to get Map");
     assert_eq!(map, maps[0]);
-    println!("Map: {:#?}", map);
+    println!("Map: {map:#?}",);
 }

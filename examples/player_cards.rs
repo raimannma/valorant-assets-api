@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get player card");
     assert_eq!(player_card, player_cards[0]);
-    println!("Player Card: {:#?}", player_card);
+    println!("Player Card: {player_card:#?}",);
 }

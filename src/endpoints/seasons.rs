@@ -1,8 +1,9 @@
+use url::Url;
+use uuid::Uuid;
+
 use crate::models::api_result::APIResult;
 use crate::models::language::Language;
 use crate::models::season::{CompetitiveSeason, Season};
-use url::Url;
-use uuid::Uuid;
 
 /// This function is used to get a list of seasons from the Valorant API.
 ///
@@ -25,7 +26,7 @@ pub async fn get_seasons(
     let mut url = Url::parse("https://valorant-api.com/v1/seasons").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -56,10 +57,10 @@ pub async fn get_season(
     season: Uuid,
     language: Option<Language>,
 ) -> reqwest::Result<Season> {
-    let mut url = Url::parse(&format!("https://valorant-api.com/v1/seasons/{}", season)).unwrap();
+    let mut url = Url::parse(&format!("https://valorant-api.com/v1/seasons/{season}",)).unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -91,7 +92,7 @@ pub async fn get_competitive_seasons(
     let mut url = Url::parse("https://valorant-api.com/v1/seasons/competitive").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -123,13 +124,12 @@ pub async fn get_competitive_season(
     language: Option<Language>,
 ) -> reqwest::Result<CompetitiveSeason> {
     let mut url = Url::parse(&format!(
-        "https://valorant-api.com/v1/seasons/competitive/{}",
-        season
+        "https://valorant-api.com/v1/seasons/competitive/{season}",
     ))
     .unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)

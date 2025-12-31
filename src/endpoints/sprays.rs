@@ -1,8 +1,9 @@
+use url::Url;
+use uuid::Uuid;
+
 use crate::models::api_result::APIResult;
 use crate::models::language::Language;
 use crate::models::spray::{Spray, SprayLevel};
-use url::Url;
-use uuid::Uuid;
 
 /// This function is used to get a list of sprays from the Valorant API.
 ///
@@ -25,7 +26,7 @@ pub async fn get_sprays(
     let mut url = Url::parse("https://valorant-api.com/v1/sprays").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -56,10 +57,10 @@ pub async fn get_spray(
     spray: Uuid,
     language: Option<Language>,
 ) -> reqwest::Result<Spray> {
-    let mut url = Url::parse(&format!("https://valorant-api.com/v1/sprays/{}", spray)).unwrap();
+    let mut url = Url::parse(&format!("https://valorant-api.com/v1/sprays/{spray}",)).unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -91,7 +92,7 @@ pub async fn get_spray_levels(
     let mut url = Url::parse("https://valorant-api.com/v1/sprays/levels").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -123,13 +124,12 @@ pub async fn get_spray_level(
     language: Option<Language>,
 ) -> reqwest::Result<SprayLevel> {
     let mut url = Url::parse(&format!(
-        "https://valorant-api.com/v1/sprays/levels/{}",
-        spray_level
+        "https://valorant-api.com/v1/sprays/levels/{spray_level}",
     ))
     .unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)

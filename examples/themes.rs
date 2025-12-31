@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get Theme");
     assert_eq!(theme, themes[0]);
-    println!("Theme: {:#?}", theme);
+    println!("Theme: {theme:#?}",);
 }

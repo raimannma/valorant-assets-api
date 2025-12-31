@@ -1,8 +1,9 @@
+use url::Url;
+use uuid::Uuid;
+
 use crate::models::api_result::APIResult;
 use crate::models::buddy::{Buddy, BuddyLevel};
 use crate::models::language::Language;
-use url::Url;
-use uuid::Uuid;
 
 /// This function is used to get a list of buddies from the Valorant API.
 ///
@@ -25,7 +26,7 @@ pub async fn get_buddies(
     let mut url = Url::parse("https://valorant-api.com/v1/buddies").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -56,10 +57,10 @@ pub async fn get_buddy(
     buddy: Uuid,
     language: Option<Language>,
 ) -> reqwest::Result<Buddy> {
-    let mut url = Url::parse(&format!("https://valorant-api.com/v1/buddies/{}", buddy)).unwrap();
+    let mut url = Url::parse(&format!("https://valorant-api.com/v1/buddies/{buddy}")).unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -91,7 +92,7 @@ pub async fn get_buddy_levels(
     let mut url = Url::parse("https://valorant-api.com/v1/buddies/levels").unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)
@@ -123,13 +124,12 @@ pub async fn get_buddy_level(
     language: Option<Language>,
 ) -> reqwest::Result<BuddyLevel> {
     let mut url = Url::parse(&format!(
-        "https://valorant-api.com/v1/buddies/levels/{}",
-        buddy_level
+        "https://valorant-api.com/v1/buddies/levels/{buddy_level}",
     ))
     .unwrap();
     if let Some(language) = language {
         url.query_pairs_mut()
-            .append_pair("language", &format!("{}", language));
+            .append_pair("language", &format!("{language}"));
     }
     client
         .get(url)

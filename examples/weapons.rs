@@ -27,7 +27,7 @@ async fn main() {
         .await
         .expect("Failed to get Weapon");
     assert_eq!(weapon, weapons[0]);
-    println!("Weapon: {:#?}", weapon);
+    println!("Weapon: {weapon:#?}",);
 
     let weapon_skinchromas = get_weapon_skinchromas(&client, language)
         .await
@@ -47,7 +47,7 @@ async fn main() {
         .await
         .expect("Failed to get weapon skinchroma");
     assert_eq!(weapon_skinchroma, weapon_skinchromas[0]);
-    println!("Weapon Skinchroma: {:#?}", weapon_skinchroma);
+    println!("Weapon Skinchroma: {weapon_skinchroma:#?}",);
 
     let weapon_skinlevels = get_weapon_skinlevels(&client, language)
         .await
@@ -67,5 +67,5 @@ async fn main() {
         .await
         .expect("Failed to get weapon skinlevel");
     assert_eq!(weapon_skinlevel, weapon_skinlevels[0]);
-    println!("Weapon Skinlevel: {:#?}", weapon_skinlevel);
+    println!("Weapon Skinlevel: {weapon_skinlevel:#?}",);
 }

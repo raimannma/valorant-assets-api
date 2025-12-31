@@ -24,7 +24,7 @@ async fn main() {
         .await
         .expect("Failed to get agent");
     assert_eq!(buddy, buddies[0]);
-    println!("Buddy: {:#?}", buddy);
+    println!("Buddy: {buddy:#?}");
 
     let buddy_levels = get_buddy_levels(&client, language)
         .await
@@ -44,5 +44,5 @@ async fn main() {
         .await
         .expect("Failed to get buddy level");
     assert_eq!(buddy_level, buddy_levels[0]);
-    println!("Buddy Level: {:#?}", buddy_level);
+    println!("Buddy Level: {buddy_level:#?}",);
 }

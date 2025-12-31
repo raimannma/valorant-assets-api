@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get Event");
     assert_eq!(event, events[0]);
-    println!("Event: {:#?}", event);
+    println!("Event: {event:#?}",);
 }

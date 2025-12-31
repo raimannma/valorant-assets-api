@@ -24,5 +24,5 @@ async fn main() {
         .await
         .expect("Failed to get ceremony");
     assert_eq!(ceremony, ceremonies[0]);
-    println!("Ceremony: {:#?}", ceremony);
+    println!("Ceremony: {ceremony:#?}",);
 }
