@@ -7,7 +7,7 @@ use uuid::Uuid;
 pub struct Season {
     pub uuid: Uuid,
     pub display_name: String,
-    pub r#type: Option<SeasonType>, // null if episode else SeasonType::Act
+    pub r#type: Option<SeasonType>, // null if episode
     pub start_time: DateTime<Utc>,
     pub end_time: DateTime<Utc>,
     pub parent_uuid: Option<Uuid>,
@@ -18,6 +18,11 @@ pub struct Season {
 pub enum SeasonType {
     #[serde(rename = "EAresSeasonType::Act")]
     Act,
+    #[serde(rename = "EAresSeasonType::Era")]
+    Era,
+    /// Any season type not known to this crate yet
+    #[serde(other)]
+    Unknown,
 }
 
 #[derive(Deserialize, Debug, Clone, PartialEq, Hash, Eq)]
